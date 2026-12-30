@@ -5,3 +5,6 @@ updates:
     directory: /
     schedule:
       interval: daily
+    # Pebble is ours, so take a new version right away. Dependabot waits 3 days by default.
+    cooldown:
+      default-days: 0
