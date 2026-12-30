@@ -173,10 +173,10 @@ figcaption { font-weight: 600; font-size: var(--type-body); }
 .note strong { font-weight: 600; }
 
 .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px clamp(28px, 6vw, 80px); align-items: center; }
-.feature + :is(.feature, .picker) { margin-top: clamp(44px, 7vw, 84px); }
+.feature + :is(.feature, .vtabs) { margin-top: clamp(44px, 7vw, 84px); }
 .feature.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .feature.flip > :first-child { order: 2; }
-.feature h3, .picker h3 { font-size: clamp(21px, 2.2vw, 26px); line-height: 1.2; }
+.feature h3, .vtabs h3 { font-size: clamp(21px, 2.2vw, 26px); line-height: 1.2; }
 
 .compose > div { padding: 14px 18px; border-bottom: 1px solid var(--border); }
 .compose > div:last-child { border: 0; }
@@ -226,53 +226,11 @@ figcaption { font-weight: 600; font-size: var(--type-body); }
 .small .tall { min-height: 76px; }
 .ticket { display: grid; gap: 6px; }
 
-/* Features to pick from. The open one shows its sample beside the list. On a
-   phone they are cards to swipe. --tall is how tall the list is with its longest one open,
-   from site.js. The open one takes the room that's left, so nothing below it moves. */
-.picker { --gap: clamp(28px, 6vw, 80px); --list: calc((100% - var(--gap)) * 5 / 12); position: relative; display: flex; flex-direction: column; min-height: var(--tall, 552px); }
-.picker details { flex: none; width: var(--list); padding: 10px 0 10px 20px; border-left: 3px solid var(--border); transition: border-color var(--t) var(--ease), flex-grow var(--t-move) var(--ease); }
-.picker details[open] { flex-grow: 1; border-color: var(--brand-line); }
-.picker.measuring details { flex-grow: 0; transition: none; }
-.picker summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; list-style: none; cursor: pointer; color: var(--muted); }
-.picker summary::-webkit-details-marker { display: none; }
-.picker :is([open] > summary, summary:hover) { color: var(--text); }
-.picker summary:focus-visible { outline: 2px solid var(--brand-line); outline-offset: 2px; border-radius: var(--radius-s); }
-.picker details > p { margin-top: 4px; }
-.picker details > p + p { margin-top: 12px; }
-.picker::before, .sample { position: absolute; inset: 0 0 0 calc(var(--list) + var(--gap)); border-radius: var(--radius-l); }
-.picker::before { content: ""; background: var(--brand-tint); }
-.sample { display: grid; align-items: center; padding: clamp(16px, 3vw, 36px); }
-.dots { display: none; }
-
-/* Changing features: the words unfold, and one sample fades into the next. A browser
-   that can't animate the fold still brings the new sample in. */
-@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
-  .picker { interpolate-size: allow-keywords; }
-  .picker summary { transition: color var(--t-move) var(--ease); }
-  .picker details::details-content {
-    display: flow-root; block-size: 0; overflow: clip; opacity: 0;
-    transition: block-size var(--t-move) var(--ease), opacity var(--t-move) var(--ease), content-visibility var(--t-move) allow-discrete;
-  }
-  .picker details[open]::details-content { block-size: auto; opacity: 1; }
-  .picker.measuring details::details-content { transition: none; }
-  .picker [open] .sample > * { animation: sample-in var(--t-move) var(--ease) both; }
-}
-@keyframes sample-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
-
-/* Until someone picks one, the line beside the open feature fills, then the next one
-   opens. It waits while the list is pointed at, in use or off screen. */
-@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
-  .picker.playing [open] {
-    border-color: transparent; transition: flex-grow var(--t-move) var(--ease);
-    background: linear-gradient(var(--brand-line) 0 0), linear-gradient(var(--border) 0 0);
-    background-position: 0 0; background-repeat: no-repeat; background-origin: border-box; background-clip: border-box;
-    background-size: 3px 100%; animation: picker-fill 8s linear both;
-  }
-  .picker.playing:is(:hover, :focus-within, .away) [open] { animation-play-state: paused; }
-}
-@keyframes picker-fill { from { background-size: 3px 0, 3px 100%; } to { background-size: 3px 100%, 3px 100%; } }
-.band .sample .mock { background: var(--surface); }
-.band .sample .chat .msg:not(.me) p { background: var(--bg); }
+/* Pebble's vertical tabs, and its carousel on a phone. site.js measures --tall. This is
+   what it comes to on most screens, so the page doesn't move when it does. */
+.vtabs { --edge: clamp(18px, 4vw, 40px); --tall: 500px; }
+.band .vtabs-panel .mock { background: var(--surface); }
+.band .vtabs-panel .chat .msg:not(.me) p { background: var(--bg); }
 
 .draft { padding: 18px; display: grid; gap: 16px; }
 .draft p { margin-top: 6px; }
@@ -298,29 +256,9 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding-block
   .feature.flip > :first-child { order: 0; }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .places .signin { grid-column: 1 / -1; }
-  /* The cards reach both edges of the screen, and the next one shows at the side. */
-  .picker {
-    --edge: clamp(18px, 4vw, 40px);
-    flex-direction: row; gap: 12px; min-height: 0; margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge);
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none;
-  }
-  .picker::-webkit-scrollbar, .picker::before { display: none; }
-  .picker details, .picker details[open] {
-    flex: 0 0 min(86%, 400px); display: flex; flex-direction: column; width: auto; padding: 0; overflow: clip; scroll-snap-align: start;
-    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-xl);
-  }
-  .picker details::details-content { flex: 1; display: flex; flex-direction: column; }
-  .picker summary { min-height: 0; padding: 22px 20px 0; color: var(--text); cursor: default; }
-  .picker details > p { margin: 8px 20px 0; }
-  .picker details > p + p { margin-top: 8px; }
-  .sample { position: static; flex: 1; margin-top: 20px; padding: 20px 14px; background: var(--brand-tint); border-radius: 0; }
-  .dots { display: flex; justify-content: center; margin-top: 8px; }
-  .dots button { display: grid; place-items: center; width: 40px; height: 44px; padding: 0; border: 0; background: none; }
-  .dots button::before {
-    content: ""; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--border-control);
-    transition: width var(--t-move) var(--ease), background-color var(--t-move) var(--ease);
-  }
-  .dots button[aria-current]::before { width: 24px; background: var(--brand-line); }
+}
+@media (max-width: 767px) {
+  .band .vtabs details { background: var(--bg); }
 }
 @media (max-width: 600px) {
   .places { grid-template-columns: minmax(0, 1fr); }
@@ -341,17 +279,17 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding-block
   .formflow { grid-template-columns: minmax(0, 1fr); }
   .formflow svg { margin-inline: auto; transform: rotate(90deg); }
   /* Short enough to see a whole card at once. */
-  .picker summary { padding: 18px 16px 0; }
-  .picker summary h3 { font-size: var(--type-heading); }
-  .picker details > p { margin-inline: 16px; font-size: var(--type-body); }
-  .sample { margin-top: 16px; padding: 14px 10px; }
-  .sample .chat { gap: 10px; padding: 14px 12px; }
-  .sample .tidy .r { padding-block: 10px; }
-  .sample .tidy:not(.grid, .time) .r { grid-template-columns: minmax(0, 0.7fr) repeat(2, minmax(0, 1fr)); }
-  .sample .formflow { gap: 8px; }
-  .sample .formflow svg { width: 22px; height: 22px; }
-  .sample .small { padding: 12px 14px; }
-  .sample .small em { margin-bottom: 8px; }
-  .sample .small .tall { min-height: 0; }
-  .sample .small:not(.ticket) > :is(small, em):nth-child(-n + 2) { display: none; }
+  .vtabs summary { padding: 18px 16px 0; }
+  .vtabs h3 { font-size: var(--type-heading); }
+  .vtabs details > p { margin-inline: 16px; font-size: var(--type-body); }
+  .vtabs-panel { margin-top: 16px; padding: 14px 10px; }
+  .vtabs-panel .chat { gap: 10px; padding: 14px 12px; }
+  .vtabs-panel .tidy .r { padding-block: 10px; }
+  .vtabs-panel .tidy:not(.grid, .time) .r { grid-template-columns: minmax(0, 0.7fr) repeat(2, minmax(0, 1fr)); }
+  .vtabs-panel .formflow { gap: 8px; }
+  .vtabs-panel .formflow svg { width: 22px; height: 22px; }
+  .vtabs-panel .small { padding: 12px 14px; }
+  .vtabs-panel .small em { margin-bottom: 8px; }
+  .vtabs-panel .small .tall { min-height: 0; }
+  .vtabs-panel .small:not(.ticket) > :is(small, em):nth-child(-n + 2) { display: none; }
 }
