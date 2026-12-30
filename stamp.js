@@ -1,4 +1,4 @@
-// Adds the version to every stylesheet and script address, so a browser that saved the last
+// Adds the version to every stylesheet, script and icon address, so a browser that saved the last
 // version's files can't mix them with the new page. Run by .github/workflows/deploy.yml.
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -9,7 +9,7 @@ if (!/^\w+$/.test(version ?? '')) {
 }
 
 const files = {
-  'site/index.html': /((?:href|src)="(?!https?:)[^"?]+\.(?:css|js))(?=")/g,
+  'site/index.html': /((?:href|src)="(?!https?:)[^"?]+\.(?:css|js|svg|ico|png))(?=")/g,
   'site/site.js': /(from '\.[^'?]+\.js)(?=')/g,
   'site/pebble/pebble.css': /(@import "[^"?]+\.css)(?=")/g,
 };
