@@ -5,8 +5,11 @@ The public website for Desk, at https://desk.quibtech.com.
 ## Run it
 
 ```bash
+npm install
 npm run dev
 ```
+
+Run `npm install` again after pulling a Pebble update.
 
 ## Contact form
 
@@ -30,4 +33,4 @@ One-time setup:
 
 | What | How |
 | --- | --- |
-| Pebble | Copy `tokens.css`, `pebble.css` and `theme.js` into `site/pebble`. Now on v0.6.1 |
+| Pebble | Dependabot opens a pull request for each new version. Before merging, run `npm install` and `npm run dev` on its branch and look at the page, because merging puts it live. `site/pebble` is copied from the package, so don't edit it |
