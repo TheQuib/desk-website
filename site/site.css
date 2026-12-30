@@ -208,6 +208,7 @@ figcaption { font-weight: 600; font-size: var(--type-body); }
 .price .amount { font-size: var(--type-title); margin-top: 14px; }
 .price .amount strong { font-size: clamp(88px, 15vw, 168px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; color: var(--brand-ink); }
 .price .lead { font-weight: 600; }
+.price .setup { max-width: 48ch; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
 
 .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(28px, 5vw, 64px); }
 .contact .card { border-radius: var(--radius-l); }

@@ -72,25 +72,14 @@ rename();
 // --- the contact form --------------------------------------------------------
 
 // The form is one of Desk's own, so a message opens a ticket.
-if (HELP_DESK && FORM_ID) {
-  const form = document.createElement('div');
-  form.dataset.deskForm = FORM_ID;
-  form.dataset.heading = 'none';
-  form.dataset.theme = 'auto';
-  const script = document.createElement('script');
-  script.src = `${HELP_DESK}/embed.js`;
-  script.async = true;
-  script.onerror = () => {
-    form.textContent = "The form didn't load. Reload the page and try again.";
-  };
-  $('form').append(form, script);
-} else {
-  // Shown until config.js is filled in. The deploy check stops this going live.
-  $('form').innerHTML = `
-    <p class="alert info">This is a sample. The form isn't connected yet.</p>
-    <div class="field"><label for="c-name">Name</label><input type="text" id="c-name" disabled></div>
-    <div class="field"><label for="c-email">Email</label><input type="email" id="c-email" disabled></div>
-    <div class="field"><label for="c-org">Organization</label><input type="text" id="c-org" disabled></div>
-    <div class="field"><label for="c-message">Message</label><textarea id="c-message" disabled></textarea></div>
-    <button type="button" class="primary" disabled>Send message</button>`;
-}
+const form = document.createElement('div');
+form.dataset.deskForm = FORM_ID;
+form.dataset.heading = 'none';
+form.dataset.theme = 'auto';
+const script = document.createElement('script');
+script.src = `${HELP_DESK}/embed.js`;
+script.async = true;
+script.onerror = () => {
+  form.innerHTML = `The form didn't load here. <a href="${HELP_DESK}/f/${FORM_ID}">Open it on its own page</a>.`;
+};
+$('form').append(form, script);
