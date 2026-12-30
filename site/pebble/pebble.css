@@ -1,0 +1,678 @@
+/* Pebble. What each part is for is in DESIGN.md; the site shows them.
+
+   Import it after fonts.css and before the app's own styles. Every value comes
+   from tokens.css: no color or text size is written out here, and
+   test/css.test.js checks. */
+
+@import "./tokens.css";
+
+/* --- the page ------------------------------------------------------------- */
+
+* { box-sizing: border-box; }
+
+/* An iPhone on its side otherwise enlarges some of the text and not the rest. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Chrome ignores the ::-webkit-scrollbar rules once the standard properties are
+   set, so those are only for browsers without them. */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent; border-radius: var(--radius); background-clip: padding-box;
+  background-color: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--muted) 75%, transparent); }
+::-webkit-scrollbar-corner { background: transparent; }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--type-body)/1.55 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+a { color: var(--brand-ink); }
+
+.page-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.page-head h1 { margin: 0; font-size: var(--type-title); font-weight: 600; letter-spacing: -0.01em; }
+/* Only for something people would be caught out by. */
+.page-head p { margin: 4px 0 0; color: var(--muted); font-size: var(--type-row); }
+.page-head .spacer { flex: 1; }
+
+/* A column of cards or sections. */
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.stack > * { margin-top: 0; }
+.stack:has(> .section) { gap: 22px; }
+
+/* --- cards ---------------------------------------------------------------- */
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-l); box-shadow: var(--shadow);
+}
+.card + .card { margin-top: 16px; }
+.stack > .card + .card { margin-top: 0; }
+.card-body { padding: 18px; }
+.card-body > :first-child { margin-top: 0; }
+.card-body > :last-child { margin-bottom: 0; }
+
+/* A group: its name, then its card. */
+.section-head { display: flex; align-items: flex-end; gap: 8px 12px; margin-bottom: 8px; }
+.section-head > div:first-child { flex: 1; min-width: 0; }
+.section-head:has(> div + *) { align-items: center; margin-bottom: 12px; }
+.section-head h2 { margin: 0; font-size: var(--type-body); font-weight: 600; }
+.section-head p { margin: 0; font-size: var(--type-label); color: var(--muted); }
+.section-head h2 + p { margin-top: 2px; }
+
+/* One setting in a card: its name on the left, its control on the right. */
+.setting {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 24px;
+  min-height: 60px; padding: 10px 20px;
+}
+.setting:first-child { margin-top: 6px; }
+.setting:last-child { margin-bottom: 6px; }
+.setting-text { flex: 1 1 0; min-width: 0; }
+.setting-label { display: block; font-size: var(--type-row); font-weight: 600; }
+.setting-text .hint { margin: 2px 0 0; font-size: var(--type-label); line-height: 1.45; }
+.setting-value { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.setting-value > input:not(.switch), .setting-value > select { width: 280px; }
+.setting-value > input[type="number"] { width: 110px; }
+.setting-value button { flex: none; }
+/* .inline keeps the control beside the name, for a switch. */
+@media (max-width: 600px) {
+  .setting:not(.inline) { flex-direction: column; align-items: stretch; }
+  .setting:not(.inline) .setting-text { flex: none; }
+  .setting:not(.inline) .setting-value { justify-content: flex-start; }
+  .setting-value > input:not(.switch):not([type="number"]), .setting-value > select { width: 100%; }
+}
+@media (max-width: 767px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  .setting { padding-inline: 14px; }
+}
+
+/* --- fields --------------------------------------------------------------- */
+
+.hint { color: var(--muted); }
+
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: var(--type-label); font-weight: 600; margin-bottom: 5px; }
+.field .hint { font-size: var(--type-small); margin: 4px 0 0; }
+
+input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="search"],
+input[type="tel"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
+  width: 100%; padding: 8px 10px; font: inherit; color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border-control); border-radius: var(--radius);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  outline-offset: 1px; border-color: var(--brand-line);
+}
+textarea { min-height: 120px; resize: vertical; }
+::placeholder { color: var(--muted); opacity: 1; }
+/* An iPhone zooms the page when a field under 16px takes focus, and stays
+   zoomed. :root is there to beat the rule above. */
+@media (pointer: coarse) {
+  :root :is(input, select, textarea) { font-size: var(--type-lead); }
+}
+
+input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; accent-color: var(--brand-line); }
+.check { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 10px; font-size: var(--type-row); }
+.check label { font-weight: 500; }
+
+/* On or off, saved at once. Drawn over a real checkbox. */
+input.switch {
+  appearance: none; -webkit-appearance: none; flex: none;
+  position: relative; width: 34px; height: 20px; margin: 0;
+  border-radius: var(--radius-full); background: var(--border-control); cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease);
+}
+input.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--surface); box-shadow: var(--shadow);
+  transition: transform var(--t-fast) var(--ease);
+}
+input.switch:checked { background: var(--brand-line); }
+input.switch:checked::after { transform: translateX(14px); }
+input.switch:focus-visible { outline: 2px solid var(--brand-line); outline-offset: 2px; }
+
+/* --- buttons -------------------------------------------------------------- */
+
+button, .btn {
+  font: inherit; font-weight: 550; padding: 8px 14px; border-radius: var(--radius);
+  border: 1px solid var(--border-control); background: var(--surface); color: var(--text);
+  cursor: pointer; text-decoration: none; display: inline-flex;
+  align-items: center; gap: 7px; justify-content: center;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+button:hover:not(:disabled), .btn:hover { border-color: var(--muted); }
+button:active:not(:disabled), .btn:active { transform: scale(0.97); }
+button:focus-visible, .btn:focus-visible { outline: 2px solid var(--brand-line); outline-offset: 2px; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button.primary, .btn.primary { background: var(--brand); border-color: var(--brand-line); color: var(--on-brand); }
+button.primary:hover:not(:disabled), .btn.primary:hover { filter: brightness(0.93); }
+button.danger, .btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); }
+button.link { background: none; border: none; color: var(--brand-ink); padding: 0; font-weight: 500; }
+
+/* A control that is only an icon. It needs an aria-label. */
+.icon-btn {
+  width: 28px; height: 28px; padding: 0; font-size: var(--type-label); font-weight: 600; line-height: 1;
+  color: var(--muted); border-color: var(--border);
+}
+.icon-btn:hover:not(:disabled) { color: var(--text); background: var(--bg); }
+
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+
+/* Pick one from a few. */
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+button.chip { padding: 6px 12px; border-radius: var(--radius-full); font-size: var(--type-label); font-weight: 500; }
+button.chip[aria-pressed="true"] {
+  border-color: var(--brand-line); color: var(--brand-ink);
+  background: color-mix(in srgb, var(--brand) 10%, transparent); font-weight: 600;
+}
+
+/* --- sidebar and bottom bar ------------------------------------------------ */
+
+/* The page beside a strip of icons, or on a phone above a bar of them. Put all
+   three in .shell: .rail, the page, .bottom-bar. Only one of the two shows. */
+.shell {
+  display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh;
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+.rail {
+  position: sticky; top: 0; z-index: 30; height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column; padding: 12px 8px max(12px, env(safe-area-inset-bottom, 0px));
+  background: var(--surface); border-right: 1px solid var(--border);
+}
+.rail nav { display: flex; flex-direction: column; gap: 4px; }
+.rail-brand { flex: none; display: flex; align-items: center; justify-content: center; height: 36px; margin: 2px 0 14px; border-radius: var(--radius); }
+.rail-brand :is(img, svg) { display: block; max-width: 100%; height: 32px; object-fit: contain; }
+.rail-foot { margin-top: auto; padding-top: 10px; }
+
+.rail-item { position: relative; }
+.rail-icon {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  width: 100%; height: var(--rail-icon); padding: 0; border: 0; border-radius: var(--radius);
+  background: none; color: var(--muted); text-decoration: none;
+}
+.rail-icon svg { flex: none; }
+.rail-icon:hover { background: var(--bg); color: var(--text); }
+.rail-icon:active:not(:disabled) { transform: none; }
+.rail-icon:focus-visible, .rail-panel :focus-visible { outline: 2px solid var(--brand-line); outline-offset: -2px; border-radius: var(--radius); }
+/* For a screen reader, until there is nothing to point with. */
+.rail-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: none) and (pointer: coarse) and (min-height: 641px) {
+  .rail-label {
+    position: static; width: auto; height: auto; max-width: 100%; clip-path: none; text-overflow: ellipsis;
+    font-size: var(--type-count); font-weight: 600; line-height: 1.2;
+  }
+}
+
+/* What opens beside an icon: its name, or a list. The two read as one shape:
+   each has the outline and shadow, clipped along the edge where they meet. */
+.rail-item:has(> .rail-panel:not([hidden])) > .rail-icon {
+  z-index: 2; border-radius: var(--radius) 0 0 var(--radius); background: var(--surface); color: var(--text);
+  box-shadow: 0 0 0 1px var(--border), var(--shadow-lg); clip-path: inset(-32px 0 -32px -32px);
+}
+.rail-panel {
+  position: absolute; left: 100%; top: 0; z-index: 1;
+  background: var(--surface); color: var(--text); font-size: var(--type-row);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
+  box-shadow: 0 0 0 1px var(--border), var(--shadow-lg);
+  clip-path: polygon(
+    0 -32px, calc(100% + 32px) -32px, calc(100% + 32px) calc(100% + 32px), -32px calc(100% + 32px),
+    -32px var(--rail-icon), 0 var(--rail-icon));
+  animation: fade-in var(--t-fast) var(--ease);
+}
+.rail-panel[hidden] { display: none; }
+/* At the foot it opens upward. */
+.rail-foot .rail-panel {
+  top: auto; bottom: 0; border-radius: var(--radius) var(--radius) var(--radius) 0;
+  clip-path: polygon(
+    -32px -32px, calc(100% + 32px) -32px, calc(100% + 32px) calc(100% + 32px), 0 calc(100% + 32px),
+    0 calc(100% - var(--rail-icon)), -32px calc(100% - var(--rail-icon)));
+}
+.rail .rail-name {
+  display: flex; align-items: center; height: var(--rail-icon); padding: 0 18px 0 8px;
+  border-radius: 0 var(--radius) var(--radius) 0; clip-path: inset(-32px -32px -32px 0);
+  color: var(--text); font-weight: 600; white-space: nowrap; text-decoration: none;
+}
+.rail .rail-name[hidden] { display: none; }
+/* Scrolls when the window is too short for it. */
+.rail-list { width: 236px; max-height: calc(100vh - 130px); max-height: calc(100dvh - 130px); padding: 0 8px 8px; overflow-y: auto; }
+.rail-title { display: flex; align-items: center; height: var(--rail-icon); padding: 0 10px; font-weight: 600; }
+.rail-person { padding: 10px; color: var(--muted); font-size: var(--type-label); line-height: 1.4; overflow-wrap: anywhere; }
+.rail-person strong { display: block; color: var(--text); font-size: var(--type-row); font-weight: 600; }
+:is(.rail-group, .rail-person) + .rail-group { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+.rail-group-name { padding: 6px 10px 2px; color: var(--muted); font-size: var(--type-small); font-weight: 600; }
+.rail-list :is(a, button) {
+  display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 40px; padding: 6px 10px;
+  border: 0; border-radius: var(--radius); background: none; color: var(--text);
+  font-weight: 550; line-height: 1.3; text-align: left; text-decoration: none; overflow-wrap: anywhere;
+}
+.rail-list :is(a, button):hover { background: var(--bg); }
+.rail-list svg { flex: none; color: var(--muted); }
+.rail-list .count { margin-left: auto; color: var(--muted); font-weight: 400; }
+
+/* How many are waiting. Colored only when that matters now. */
+.badge {
+  flex: none; min-width: 18px; padding: 0 5px; border-radius: var(--radius-full);
+  background: var(--border); color: var(--text); font-size: var(--type-count); font-weight: 700; line-height: 18px; text-align: center;
+}
+.badge.warn { background: var(--warn); color: var(--surface); }
+.badge.error { background: var(--danger); color: var(--surface); }
+:is(.rail-icon, .bottom-bar a) > .badge { position: absolute; top: 2px; left: calc(50% + 4px); box-shadow: 0 0 0 1.5px var(--surface); }
+:is(.rail-icon, .bottom-bar a) > .dot { position: absolute; top: 6px; left: calc(50% + 8px); outline: 2px solid var(--surface); }
+
+.bottom-bar { display: none; }
+.bottom-bar a {
+  position: relative; flex: 1; min-width: 0; height: var(--bottom-bar); padding: 0 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  color: var(--muted); font-size: var(--type-count); font-weight: 600; text-decoration: none;
+}
+.bottom-bar a > span:not(.badge, .dot) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bottom-bar a:focus-visible { outline: 2px solid var(--brand-line); outline-offset: -2px; border-radius: var(--radius); }
+
+@media (max-width: 767px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  :root:has(.bottom-bar) { --bottom-bar: 60px; }
+  .shell { display: block; padding-bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom, 0px)); }
+  .rail { display: none; }
+  .bottom-bar {
+    position: fixed; inset: auto 0 0; z-index: 20; display: flex;
+    padding: 0 max(12px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(12px, env(safe-area-inset-left, 0px));
+    background: var(--surface); border-top: 1px solid var(--border);
+  }
+}
+/* A phone on its side: names beside the icons, in a lower bar. */
+@media (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  :root:has(.bottom-bar) { --bottom-bar: 44px; }
+  .bottom-bar a { flex-direction: row; gap: 8px; font-size: var(--type-label); }
+  .bottom-bar a > :is(.badge, .dot) { position: static; }
+}
+
+/* The current place, in either. */
+.rail .rail-item > .rail-icon[aria-current="page"], .rail-list a[aria-current="page"] { background: var(--brand-tint); color: var(--brand-ink); }
+.bottom-bar a[aria-current="page"] { color: var(--brand-ink); }
+
+/* --- tabs ----------------------------------------------------------------- */
+
+/* Parts of one page. Each is a link, so it can be bookmarked. */
+.tabs {
+  display: flex; gap: 22px; margin: 0 0 16px; border-bottom: 1px solid var(--border);
+  overflow-x: auto; scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a {
+  flex: none; padding: 8px 2px; border-bottom: 2px solid transparent;
+  color: var(--muted); font-weight: 550; font-size: var(--type-row); text-decoration: none;
+}
+.tabs a:hover { color: var(--text); }
+.tabs a[aria-current="page"] { color: var(--brand-ink); border-bottom-color: var(--brand-line); }
+.tabs a:focus-visible { outline: 2px solid var(--brand-line); outline-offset: -2px; border-radius: var(--radius-s); }
+
+/* Views of one list: buttons, with how many are in each. */
+.views { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.views button {
+  flex: none; height: 40px; padding: 0; gap: 5px; border: 0; border-radius: 0; background: none;
+  color: var(--muted); font-size: var(--type-row); font-weight: 600; white-space: nowrap;
+}
+.views button:hover { color: var(--text); }
+.views button[aria-pressed="true"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--text); }
+.views .count { font-weight: 400; }
+
+/* --- tables --------------------------------------------------------------- */
+
+table.data { width: 100%; border-collapse: collapse; font-size: var(--type-row); }
+table.data :is(th, td) { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+table.data th { font-size: var(--type-label); font-weight: 600; color: var(--muted); }
+table.data tr:last-child td { border-bottom: none; }
+table.data .right { text-align: right; }
+table.data .center { text-align: center; }
+table.data .nowrap { white-space: nowrap; }
+
+/* On a phone, a table with .phone-list is a list: each row is a block, and
+   each cell is a line with its column's name from data-label. */
+@media (max-width: 767px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  table.phone-list, table.phone-list tbody { display: block; }
+  table.phone-list thead { display: none; }
+  table.phone-list tr { display: grid; row-gap: 4px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  table.phone-list tr:last-child { border-bottom: 0; }
+  table.phone-list :is(th, td) {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 0; border: 0;
+    text-align: left; overflow-wrap: anywhere;
+  }
+  table.phone-list [data-label]::before { content: attr(data-label); flex: none; color: var(--muted); }
+}
+
+/* --- status --------------------------------------------------------------- */
+
+/* Colored text, not a pill. Plain .status is for what needs no attention. */
+.status { color: var(--muted); }
+.status:is(.info, .ok, .warn, .error) { font-weight: 600; }
+.status.info { color: var(--info); }
+.status.ok { color: var(--ok); }
+.status.warn { color: var(--warn); }
+.status.error { color: var(--danger); }
+
+/* Something new. Say it in words for a screen reader as well. */
+.dot {
+  display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--brand); box-shadow: inset 0 0 0 1px var(--brand-line);
+}
+
+/* --- messages ------------------------------------------------------------- */
+
+.alert { padding: 10px 13px; border-radius: var(--radius); font-size: var(--type-row); margin-bottom: 14px; }
+.alert.error { background: var(--danger-bg); color: var(--danger); }
+.alert.ok { background: var(--ok-bg); color: var(--ok); }
+.alert.warn { background: var(--warn-bg); color: var(--warn); }
+.alert.info { background: var(--info-bg); color: var(--info); }
+
+.empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+
+/* --- loading -------------------------------------------------------------- */
+
+/* Only for a load slow enough to notice. It takes its room straight away. */
+.loading, .bones { animation: fade-in var(--t) var(--ease) var(--loading-delay) both; }
+
+/* A spinner and its words. .line is the small one, inside a card. */
+.loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 40px 20px; color: var(--muted); }
+.loading.line { justify-content: flex-start; gap: 8px; padding: 0; font-size: var(--type-label); }
+.spinner {
+  flex: none; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--border); border-top-color: var(--muted);
+  animation: spin 800ms linear infinite;
+}
+
+/* Stand-ins laid out like what is coming, in .bones. Each .bone is a line of
+   text: set its width, and --at to its row, so they dim from the top down. */
+.bone {
+  display: block; max-width: 100%; height: 10px; border-radius: 5px;
+  background: color-mix(in srgb, var(--text) 13%, transparent);
+  animation: bone 1.5s ease-in-out calc(var(--at, 0) * 110ms) infinite;
+}
+.bone-row { display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 10px 16px; }
+.bone-row + .bone-row { border-top: 1px solid var(--border); }
+.bone-row > span:first-child { flex: 1; min-width: 0; display: grid; gap: 9px; }
+
+/* The app starting: its icon, with a bar that shows if it takes a while. An app
+   writes these into its page, since this file may not have loaded yet. --since
+   is how long the bar it replaces had been moving, below zero. */
+.splash {
+  position: fixed; inset: 0; background: var(--bg);
+  display: grid; place-content: center; justify-items: center; gap: 28px;
+}
+.splash > :is(img, svg) { width: 72px; height: 72px; border-radius: var(--radius-l); }
+.splash-bar {
+  width: 96px; height: 4px; border-radius: 2px; overflow: hidden;
+  background: color-mix(in srgb, var(--muted) 22%, transparent);
+  animation: fade-in 200ms ease-out calc(400ms + var(--since, 0ms)) both;
+}
+.splash-bar i {
+  display: block; width: 40%; height: 100%; border-radius: inherit; background: var(--muted);
+  animation: splash-slide 1.3s cubic-bezier(0.45, 0, 0.55, 1) var(--since, 0ms) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner, .bone, .splash-bar, .splash-bar i { animation: none; }
+  .splash-bar i { margin: 0 auto; }
+}
+
+/* --- people --------------------------------------------------------------- */
+
+/* Initials, with a picture over them if there is one. */
+.avatar {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 32px; height: 32px; border-radius: 50%; overflow: hidden;
+  background: var(--border); color: var(--text);
+  font-size: var(--type-label); font-weight: 600; line-height: 1; letter-spacing: 0.02em; user-select: none;
+}
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.with-avatar { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.with-avatar > :last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* --- menus ---------------------------------------------------------------- */
+
+/* Opens over the page from a button, inside a positioned parent. Add .leaving
+   for 100ms before taking it away. */
+.menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 30;
+  min-width: 100%; padding: 6px; white-space: nowrap;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-m); box-shadow: var(--shadow-lg);
+  transform-origin: top right; animation: menu-in var(--t-fast) var(--ease);
+}
+.menu.above { top: auto; bottom: calc(100% + 6px); transform-origin: bottom right; }
+.menu :is(button, a) {
+  display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%;
+  padding: 8px 10px; border: 0; border-radius: var(--radius); background: none;
+  color: var(--text); font-weight: 550; text-align: left; text-decoration: none;
+}
+.menu :is(button, a):is(:hover, :focus-visible) { background: var(--bg); }
+.menu button.danger { color: var(--danger); }
+.menu.leaving { animation: menu-out 100ms var(--ease-in) forwards; pointer-events: none; }
+
+/* --- lists to choose from ------------------------------------------------- */
+
+/* A value changed where it is shown. The row is a button: name, value, arrow.
+   Its list unfolds under it, with the choices under the value. An app sets
+   --pick-name to change how wide the names are. Add .leaving to the fold for
+   --t before taking it away. */
+.pick { font-size: var(--type-row); }
+.pick-row {
+  width: 100%; min-height: 40px; padding: 0 8px; gap: 8px; justify-content: flex-start;
+  border: 0; background: none; font-weight: 400; text-align: left;
+}
+.pick-row:hover { background: color-mix(in srgb, var(--bg) 50%, var(--surface)); }
+.pick-row:active:not(:disabled) { transform: none; }
+.pick-name { flex: none; width: var(--pick-name, 96px); color: var(--muted); }
+.pick-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick-arrow { flex: none; color: var(--muted); transition: transform var(--t) var(--ease); }
+[aria-haspopup="listbox"][aria-expanded="true"] .pick-arrow { transform: rotate(90deg); }
+
+/* Nothing chosen yet, and something has to be. .missing once they've tried without. */
+.pick-required {
+  display: inline-block; padding: 3px 10px; border: 1px solid var(--brand-line); border-radius: var(--radius);
+  color: var(--brand-ink); font-weight: 600;
+}
+.pick-required.missing { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+
+/* Open, the row and its list are one shaded block. */
+.pick:has(> .pick-fold:not([hidden])) > .pick-row { border-radius: var(--radius) var(--radius) 0 0; background: var(--bg); }
+/* The 1fr is written out because an animation can't end at an automatic height. */
+.pick-fold {
+  display: grid; grid-template-rows: 1fr; border-radius: 0 0 var(--radius) var(--radius); background: var(--bg);
+  animation: unfold var(--t) var(--ease);
+}
+.pick-fold[hidden] { display: none; }
+.pick-fold > div { min-height: 0; overflow: hidden; }
+.pick-fold.leaving { animation: fold var(--t) var(--ease) forwards; pointer-events: none; }
+.pick-choices { padding: 0 4px 6px calc(var(--pick-name, 96px) + 8px); }
+.pick-choices input { margin-bottom: 4px; }
+.pick-choices input:focus { outline-offset: -2px; }
+
+/* Positioned, for the choices' offsetTop. */
+.pick-list { position: relative; max-height: 264px; overflow-y: auto; overscroll-behavior: contain; font-size: var(--type-row); }
+.pick-list:focus { outline: none; }
+.pick-list [role="option"] {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 6px 8px;
+  border-radius: var(--radius); line-height: 1.35; overflow-wrap: anywhere; cursor: pointer;
+}
+.pick-list [aria-selected="true"] { font-weight: 600; }
+.pick-list [aria-selected="true"]::after {
+  content: ""; flex: none; width: 6px; height: 11px; margin: -3px 5px 0 0;
+  border: solid var(--brand-ink); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.pick-list [aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pick-list [role="option"]:not([aria-disabled="true"]):hover { background: var(--surface); }
+/* Where the arrow keys are. */
+.pick-list [data-at] { background: var(--surface); box-shadow: inset 0 0 0 2px var(--brand-line); }
+@media (pointer: coarse) {
+  .pick-row, .pick-list [role="option"] { min-height: 44px; }
+}
+
+/* On a phone the list is a page instead, and what it came from moves aside for
+   it. data-push goes on .pushes: "in" to open, "out" for --t to close, then
+   nothing. While a finger drags it back, "drag" with --swipe as how far;
+   "settle" if it is let go too soon. */
+.pushes { position: relative; overflow: hidden; overflow: clip; }
+.push-page { position: absolute; inset: 0; display: flex; flex-direction: column; transform: translateX(var(--swipe, 0px)); }
+.push-page[hidden] { display: none; }
+.push-head { flex: none; display: flex; align-items: center; gap: 4px; padding: 4px 0; }
+.push-head h2 { margin: 0; font-size: var(--type-lead); font-weight: 600; }
+.push-head button { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--muted); }
+.push-page .pick-list {
+  max-height: none; border: 1px solid var(--border); border-radius: var(--radius-l); background: var(--surface);
+  font-size: var(--type-body);
+}
+.push-page .pick-list [role="option"] { min-height: 48px; padding: 10px 16px; border-radius: 0; }
+.push-page .pick-list [role="option"] + [role="option"] { border-top: 1px solid var(--border); }
+.push-page .pick-list [role="option"]:not([aria-disabled="true"]):hover { background: var(--bg); }
+.pushes:is([data-push="in"], [data-push="drag"], [data-push="settle"]) > .push-from { transform: translateX(calc(-100% + var(--swipe, 0px))); }
+/* Both halves are animations. Were one a transition, they would drift apart. */
+.pushes[data-push="in"] > .push-from { animation: push-aside var(--t-move) var(--ease); }
+.pushes[data-push="in"] > .push-page { animation: push-in var(--t-move) var(--ease); }
+.pushes[data-push="settle"] > :is(.push-from, .push-page) { transition: transform var(--t-move) var(--ease); }
+.pushes[data-push="out"] > .push-from { animation: push-back var(--t) var(--ease-in) both; }
+.pushes[data-push="out"] > .push-page { animation: push-out var(--t) var(--ease-in) both; }
+
+/* --- dialogs -------------------------------------------------------------- */
+
+/* A <dialog>. No padding on it, so a click on the backdrop can be told from one
+   inside: only the backdrop has the dialog itself as its target. */
+.dialog {
+  width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 48px);
+  padding: 0; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius-l); box-shadow: var(--shadow-lg);
+}
+.dialog.wide { width: min(780px, calc(100vw - 32px)); }
+.dialog::backdrop { background: var(--scrim); opacity: var(--sheet-shade, 1); animation: fade-in var(--t) var(--ease); }
+.dialog[open] { animation: fade-in var(--t) var(--ease); }
+.dialog-head {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 12px 8px 12px 18px; background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.dialog-title { flex: 1; min-width: 0; padding-top: 2px; }
+.dialog-title h2 { margin: 0; font-size: var(--type-lead); font-weight: 650; overflow-wrap: anywhere; }
+.dialog-title p { margin: 2px 0 0; font-size: var(--type-label); color: var(--muted); overflow-wrap: anywhere; }
+.dialog-close {
+  flex: none; width: 44px; height: 44px; padding: 0; border: 0;
+  background: none; color: var(--muted);
+}
+.dialog-close:hover:not(:disabled) { background: var(--bg); color: var(--text); }
+.dialog-body { padding: 18px; }
+.dialog-actions {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
+}
+/* On the first of the buttons that go on the right. */
+.dialog-actions .push { margin-left: auto; }
+
+/* On a phone it is a sheet from the bottom. */
+@media (max-width: 767px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  .dialog, .dialog.wide {
+    width: 100%; max-width: 100%; max-height: calc(100dvh - 72px);
+    margin: auto 0 0; border: none; border-radius: var(--radius-l) var(--radius-l) 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .dialog[open] { animation: sheet-up var(--t-move) var(--ease); }
+}
+
+/* --- save bar ------------------------------------------------------------- */
+
+/* Floats over the end of the page while there are changes to save. Add .leaving
+   for --t before taking it away. */
+.savebar {
+  position: sticky; z-index: 15;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  margin: 18px 12px 0; padding: 10px 12px 10px 16px;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-l); box-shadow: var(--shadow-lg);
+  animation: savebar-in var(--t-move) var(--ease);
+}
+.savebar.leaving { animation: savebar-out var(--t) var(--ease-in) forwards; pointer-events: none; }
+.savebar-text { flex: 1 1 0; min-width: 0; font-size: var(--type-row); color: var(--muted); }
+.savebar-text.ok { color: var(--ok); }
+.savebar-text.error { color: var(--danger); }
+.savebar button { flex: none; }
+.dialog .savebar { bottom: 0; margin-inline: 0; }
+@media (max-width: 767px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  .savebar { bottom: calc(var(--bottom-bar) + 12px + env(safe-area-inset-bottom, 0px)); margin-inline: 0; }
+}
+
+/* --- signing in ----------------------------------------------------------- */
+
+/* The accent with the name on it beside the form, or above it on a phone. */
+.auth-page {
+  min-height: 100vh; min-height: 100dvh; padding: 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.auth-panel {
+  width: 100%; max-width: 980px; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 51fr);
+  border-radius: var(--radius-xl); background: var(--surface);
+}
+.auth-brand {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-width: 0; padding: 44px;
+  background: var(--brand); color: var(--on-brand);
+}
+.auth-brand h1 {
+  margin: 0; font-size: var(--type-display); line-height: 1.05; font-weight: 700; letter-spacing: -0.025em;
+  overflow-wrap: break-word; text-wrap: balance;
+}
+.auth-brand p { margin: 14px 0 0; font-size: var(--type-heading); line-height: 1.45; }
+/* White whatever the theme: a logo is drawn for a white page. */
+.auth-logo {
+  align-self: flex-start; display: flex; align-items: center; justify-content: center;
+  height: 56px; min-width: 56px; max-width: 100%; padding: 10px; border-radius: var(--radius-l); background: var(--logo-tile);
+}
+.auth-logo img { display: block; height: 100%; max-width: min(220px, 100%); object-fit: contain; }
+.auth-form { display: flex; flex-direction: column; justify-content: center; gap: 18px; min-width: 0; padding: 44px; }
+.auth-form form { display: flex; flex-direction: column; gap: 16px; }
+.auth-form .field { margin: 0; }
+.auth-form .field label { margin-bottom: 6px; font-size: var(--type-row); }
+.auth-form .field input { height: 46px; padding: 0 14px; font-size: var(--type-lead); }
+.auth-form button:not(.link) { width: 100%; height: 46px; font-weight: 600; }
+
+@media (max-width: 767px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  .auth-page { padding: 0; justify-content: flex-start; background: var(--surface); }
+  .auth-panel { display: block; border-radius: 0; }
+  .auth-brand {
+    min-height: calc(262px + env(safe-area-inset-top, 0px)); gap: 32px;
+    padding: calc(32px + env(safe-area-inset-top, 0px)) 24px 26px;
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  }
+  .auth-brand p { margin-top: 10px; font-size: var(--type-lead); }
+  .auth-form { padding: 28px 24px; }
+}
+/* A phone on its side has no height to spare. */
+@media (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  .auth-brand { min-height: 0; gap: 16px; padding-top: calc(20px + env(safe-area-inset-top, 0px)); }
+}
+
+/* --- motion --------------------------------------------------------------- */
+
+/* Only for what changes place. The speeds are zero for anyone whose device asks
+   for less motion. */
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bone { 50% { opacity: 0.4; } }
+@keyframes splash-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes menu-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes menu-out { to { opacity: 0; transform: scale(0.98); } }
+@keyframes unfold { from { grid-template-rows: 0fr; } }
+@keyframes fold { to { grid-template-rows: 0fr; } }
+@keyframes push-in { from { transform: translateX(100%); } }
+@keyframes push-aside { from { transform: none; } }
+@keyframes push-out { from { transform: translateX(var(--swipe, 0px)); } to { transform: translateX(100%); } }
+@keyframes push-back { from { transform: translateX(calc(-100% + var(--swipe, 0px))); } to { transform: none; } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes savebar-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes savebar-out { to { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .menu.leaving { animation: none; } }
