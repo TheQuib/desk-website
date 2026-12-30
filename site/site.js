@@ -101,6 +101,36 @@ function arrange() {
 }
 arrange();
 phone.addEventListener('change', arrange);
+
+// As tall as the longest one makes it, or the tallest sample.
+function measure() {
+  if (phone.matches) return;
+  const list = $('picker');
+  const open = features.find((d) => d.open);
+  list.classList.add('measuring');
+  for (const d of features) { d.removeAttribute('name'); d.open = true; }
+  const opened = features.map((d) => d.offsetHeight);
+  const samples = features.map((d) => {
+    const panel = d.querySelector('.sample');
+    const { paddingTop, paddingBottom } = getComputedStyle(panel);
+    return panel.firstElementChild.offsetHeight + parseFloat(paddingTop) + parseFloat(paddingBottom);
+  });
+  for (const d of features) d.open = false;
+  const closed = features.map((d) => d.offsetHeight);
+  const words = Math.max(...opened.map((h, i) => h - closed[i]));
+  list.style.setProperty('--tall', `${Math.ceil(Math.max(closed.reduce((a, b) => a + b) + words, ...samples))}px`);
+  open.open = true;
+  for (const d of features) d.name = 'techs';
+  list.getBoundingClientRect(); // The browser has to see it without the animations first.
+  list.classList.remove('measuring');
+}
+let width = 0;
+new ResizeObserver(([entry]) => {
+  if (entry.contentRect.width === width) return;
+  width = entry.contentRect.width;
+  measure();
+}).observe($('picker'));
+document.fonts.ready.then(measure);
 $('picker').addEventListener('click', (e) => {
   const d = e.target.closest('summary')?.parentElement;
   if (!d) return;

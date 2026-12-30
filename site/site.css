@@ -226,11 +226,13 @@ figcaption { font-weight: 600; font-size: var(--type-body); }
 .small .tall { min-height: 76px; }
 .ticket { display: grid; gap: 6px; }
 
-/* Features to pick from. The open one shows its sample beside the list. The panel is
-   as tall as the list, so nothing below it moves. On a phone they are cards to swipe. */
-.picker { --gap: clamp(28px, 6vw, 80px); --list: calc((100% - var(--gap)) * 5 / 12); position: relative; min-height: 552px; }
-.picker details { width: var(--list); padding: 10px 0 10px 20px; border-left: 3px solid var(--border); transition: border-color var(--t) var(--ease); }
-.picker details[open] { border-color: var(--brand-line); }
+/* Features to pick from. The open one shows its sample beside the list. On a
+   phone they are cards to swipe. --tall is how tall the list is with its longest one open,
+   from site.js. The open one takes the room that's left, so nothing below it moves. */
+.picker { --gap: clamp(28px, 6vw, 80px); --list: calc((100% - var(--gap)) * 5 / 12); position: relative; display: flex; flex-direction: column; min-height: var(--tall, 552px); }
+.picker details { flex: none; width: var(--list); padding: 10px 0 10px 20px; border-left: 3px solid var(--border); transition: border-color var(--t) var(--ease), flex-grow var(--t-move) var(--ease); }
+.picker details[open] { flex-grow: 1; border-color: var(--brand-line); }
+.picker.measuring details { flex-grow: 0; transition: none; }
 .picker summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; list-style: none; cursor: pointer; color: var(--muted); }
 .picker summary::-webkit-details-marker { display: none; }
 .picker :is([open] > summary, summary:hover) { color: var(--text); }
@@ -248,10 +250,11 @@ figcaption { font-weight: 600; font-size: var(--type-body); }
   .picker { interpolate-size: allow-keywords; }
   .picker summary { transition: color var(--t-move) var(--ease); }
   .picker details::details-content {
-    block-size: 0; overflow: clip; opacity: 0;
+    display: flow-root; block-size: 0; overflow: clip; opacity: 0;
     transition: block-size var(--t-move) var(--ease), opacity var(--t-move) var(--ease), content-visibility var(--t-move) allow-discrete;
   }
   .picker details[open]::details-content { block-size: auto; opacity: 1; }
+  .picker.measuring details::details-content { transition: none; }
   .picker [open] .sample > * { animation: sample-in var(--t-move) var(--ease) both; }
 }
 @keyframes sample-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
@@ -260,7 +263,7 @@ figcaption { font-weight: 600; font-size: var(--type-body); }
    opens. It waits while the list is pointed at, in use or off screen. */
 @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
   .picker.playing [open] {
-    border-color: transparent; transition: none;
+    border-color: transparent; transition: flex-grow var(--t-move) var(--ease);
     background: linear-gradient(var(--brand-line) 0 0), linear-gradient(var(--border) 0 0);
     background-position: 0 0; background-repeat: no-repeat; background-origin: border-box; background-clip: border-box;
     background-size: 3px 100%; animation: picker-fill 8s linear both;
@@ -298,7 +301,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding-block
   /* The cards reach both edges of the screen, and the next one shows at the side. */
   .picker {
     --edge: clamp(18px, 4vw, 40px);
-    display: flex; gap: 12px; min-height: 0; margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge);
+    flex-direction: row; gap: 12px; min-height: 0; margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge);
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none;
   }
   .picker::-webkit-scrollbar, .picker::before { display: none; }
