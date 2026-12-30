@@ -9,6 +9,6 @@
     "check": "node check.js"
   },
   "dependencies": {
-    "pebble": "github:TheQuib/pebble#v0.6.1"
+    "pebble": "github:TheQuib/pebble#v0.7.0"
   }
 }
