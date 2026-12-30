@@ -30,4 +30,4 @@ One-time setup:
 
 | What | How |
 | --- | --- |
-| Pebble | Copy `tokens.css`, `pebble.css` and `theme.js` into `site/pebble`. Now on v0.5.0 |
+| Pebble | Copy `tokens.css`, `pebble.css` and `theme.js` into `site/pebble`. Now on v0.6.1 |

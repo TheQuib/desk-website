@@ -79,8 +79,8 @@ rename();
 
 // Beside the list there is room for one sample, so exactly one stays open. On a
 // phone they are cards to swipe, so all are open and their names aren't buttons.
-const features = [...$('picker').children];
-const phone = matchMedia('(max-width: 860px)');
+const features = [...$('techs').children];
+const phone = matchMedia('not all and (min-width: 768px)');
 
 function arrange() {
   const open = features.find((d) => d.open) ?? features[0];
@@ -105,13 +105,13 @@ phone.addEventListener('change', arrange);
 // As tall as the longest one makes it, or the tallest sample.
 function measure() {
   if (phone.matches) return;
-  const list = $('picker');
+  const list = $('techs');
   const open = features.find((d) => d.open);
   list.classList.add('measuring');
   for (const d of features) { d.removeAttribute('name'); d.open = true; }
   const opened = features.map((d) => d.offsetHeight);
   const samples = features.map((d) => {
-    const panel = d.querySelector('.sample');
+    const panel = d.querySelector('.vtabs-panel');
     const { paddingTop, paddingBottom } = getComputedStyle(panel);
     return panel.firstElementChild.offsetHeight + parseFloat(paddingTop) + parseFloat(paddingBottom);
   });
@@ -129,13 +129,13 @@ new ResizeObserver(([entry]) => {
   if (entry.contentRect.width === width) return;
   width = entry.contentRect.width;
   measure();
-}).observe($('picker'));
+}).observe($('techs'));
 document.fonts.ready.then(measure);
-$('picker').addEventListener('click', (e) => {
+$('techs').addEventListener('click', (e) => {
   const d = e.target.closest('summary')?.parentElement;
   if (!d) return;
   if (d.open) e.preventDefault();
-  if (!phone.matches) $('picker').classList.remove('playing');
+  if (!phone.matches) $('techs').classList.remove('playing');
 });
 
 // A dot for each card.
@@ -143,39 +143,39 @@ const dots = features.map((d, i) => {
   const b = document.createElement('button');
   b.type = 'button';
   b.setAttribute('aria-label', d.querySelector('h3').textContent);
-  b.addEventListener('click', () => $('picker').scrollTo({
+  b.addEventListener('click', () => $('techs').scrollTo({
     left: d.offsetLeft - features[0].offsetLeft,
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
   }));
   return b;
 });
 const row = document.createElement('div');
-row.className = 'dots';
+row.className = 'carousel-dots';
 row.append(...dots);
-$('picker').after(row);
+$('techs').after(row);
 
 function mark() {
-  const { scrollLeft, scrollWidth, clientWidth } = $('picker');
+  const { scrollLeft, scrollWidth, clientWidth } = $('techs');
   const step = features[1].offsetLeft - features[0].offsetLeft;
   // The last card stops at the right edge, before it reaches the left one.
   const end = scrollLeft > 0 && scrollLeft >= scrollWidth - clientWidth - 2;
   const at = end ? dots.length - 1 : step > 0 ? Math.round(scrollLeft / step) : 0;
   dots.forEach((b, i) => (i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
 }
-$('picker').addEventListener('scroll', mark, { passive: true });
+$('techs').addEventListener('scroll', mark, { passive: true });
 mark();
 
-// The line's animation in site.css is the timer. A click stops it for good.
-$('picker').classList.add('playing', 'away');
-$('picker').addEventListener('animationend', (e) => {
-  if (e.animationName !== 'picker-fill') return;
+// The line's animation in pebble.css is the timer. A click stops it for good.
+$('techs').classList.add('playing', 'away');
+$('techs').addEventListener('animationend', (e) => {
+  if (e.animationName !== 'vtabs-fill') return;
   const next = features[(features.indexOf(e.target) + 1) % features.length];
   e.target.open = false;
   next.open = true;
 });
 new IntersectionObserver(([seen]) => {
-  $('picker').classList.toggle('away', !seen.isIntersecting);
-}, { threshold: 0.6 }).observe($('picker'));
+  $('techs').classList.toggle('away', !seen.isIntersecting);
+}, { threshold: 0.6 }).observe($('techs'));
 
 // --- the contact form --------------------------------------------------------
 
