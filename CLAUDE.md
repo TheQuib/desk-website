@@ -1,0 +1,27 @@
+# desk-website
+
+The public website for Desk. Plain HTML, CSS and JavaScript in `site/`, with no build step.
+
+## Voice
+
+The site speaks as QuibTech, never as one person. No "I" or "my".
+
+- Straight to the point. Say what Desk does, then stop.
+- Plain, everyday words: "dead simple", "some random company", "just send an email".
+- Talk to the reader as "you".
+- No em dashes or semicolons.
+- No filler: "seamless", "powerful", "effortless", "streamline", "leverage", "empower", "all-in-one". No slogans, and no "not just X, but Y".
+- American spellings.
+- Read it out loud. If nobody would say it to a client, cut it.
+
+## Claims
+
+Only claim what Desk does today. Check against the docs at https://desk-docs.quibtech.com. Sign-in is passwords and passkeys, not Google or Microsoft accounts.
+
+Never make up testimonials, client names or numbers.
+
+Don't name the services Desk runs on.
+
+## Look
+
+Pebble, copied into `site/pebble`. Its rules are in `DESIGN.md` in `TheQuib/pebble`. Take colors, text sizes and corners from its tokens.

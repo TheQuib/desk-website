@@ -1,0 +1,9 @@
+{
+  "name": "desk-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve site",
+    "check": "node check.js"
+  }
+}

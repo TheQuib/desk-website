@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desk by QuibTech</title>
+<meta name="claude:search" content="Marketing website for Desk, a white-labeled help desk and ticketing system from QuibTech. Visitors can type their organization's name and pick a color to see the help desk change, then read features, pricing and a contact form.">
+<meta name="description" content="Dead simple ticketing with your logo, your color and your web address. $75 a month, everything included.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="pebble/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="pebble/pebble.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<div class="hero">
+  <header class="wrap top">
+    <a class="name" href="#top" id="top">Desk</a>
+    <nav aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="wrap opening">
+    <div class="pitch">
+      <h1>Dead simple ticketing with your name on it</h1>
+      <p class="lead">Desk is a help desk with your logo, your color and your web address. People see your organization, not some random company.</p>
+      <p class="go"><a class="btn on-hero" href="#contact">Get in touch</a> <a href="#pricing">$75 a month, everything included</a></p>
+    </div>
+
+    <form class="try" id="try">
+      <label for="org">Try it with your name</label>
+      <input type="text" id="org" maxlength="32" autocomplete="organization" placeholder="Your organization">
+      <fieldset>
+        <legend>And your color</legend>
+        <div class="swatches" id="swatches"></div>
+      </fieldset>
+    </form>
+
+    <div class="desk" role="img" aria-label="A sample help desk showing a list of tickets, with your name and color">
+      <div class="bar"><i></i><i></i><i></i><span id="address">help.yourorganization.org</span></div>
+      <div class="app">
+        <div class="side">
+          <b id="initial">Y</b>
+          <span class="on"><svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a1.8 1.8 0 0 0 0 3.5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a1.8 1.8 0 0 0 0-3.5zM14 7.5v2M14 11.5v1.5M14 15v2"/></svg></span>
+          <span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+        </div>
+        <div class="main">
+          <div class="head"><div><strong>Tickets</strong><small id="orgname">Your organization</small></div><span class="new">New ticket</span></div>
+          <div class="list" id="list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="wrap statement">
+    <h2>Still running on email and Google Forms?</h2>
+    <p>Desk is for nonprofits and smaller organizations that need something set up without spending a lot. Every request goes in one list, with a status and who's working on it.</p>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap split">
+      <div>
+        <h2>Easy for the people asking</h2>
+        <p>They write what's wrong and select Create ticket. Their tickets are in a simple list, and comments work like a chat.</p>
+        <p>They can also just send an email. It opens a ticket, and replies land in the same place.</p>
+      </div>
+      <picture>
+        <source srcset="images/new-ticket-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="images/new-ticket.webp" width="2048" height="1180" loading="lazy" alt="The New ticket page, with a title, category, priority and description">
+      </picture>
+    </div>
+  </section>
+
+  <section class="wrap techs">
+    <h2>What techs need to answer them</h2>
+    <picture>
+      <source srcset="images/ticket-page-phone-dark.webp" width="1272" height="740" media="(max-width: 520px) and (prefers-color-scheme: dark)">
+      <source srcset="images/ticket-page-phone.webp" width="1272" height="740" media="(max-width: 520px)">
+      <source srcset="images/ticket-page-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="images/ticket-page.webp" width="2048" height="1600" loading="lazy" alt="A ticket about a VPN that disconnects, with an internal note, a reply and the ticket's details">
+    </picture>
+    <dl>
+      <div><dt>Internal notes</dt><dd>Talk a ticket over with your team. The person who asked never sees it.</dd></div>
+      <div><dt>SLAs</dt><dd>Set targets, and your team gets an email before one is missed.</dd></div>
+      <div><dt>Time</dt><dd>Log it with a reply, or on its own.</dd></div>
+      <div><dt>Website forms</dt><dd>Put a contact form on your site. Each message opens a ticket.</dd></div>
+      <div><dt>Notifications</dt><dd>By email, and on phones and computers.</dd></div>
+      <div><dt>Sign-in</dt><dd>Passwords or passkeys. You choose who can use passkeys.</dd></div>
+      <div><dt>AI assistants</dt><dd>Connect Claude or ChatGPT to search tickets and draft replies.</dd></div>
+      <div><dt>Light and dark</dt><dd>Your color is adjusted so it's readable in both.</dd></div>
+    </dl>
+  </section>
+
+  <section class="band" id="pricing">
+    <div class="wrap price">
+      <div>
+        <h2>One price</h2>
+        <p class="amount"><strong>$75</strong> a month</p>
+        <p>Flat. It's the same with 5 users or 500.</p>
+      </div>
+      <ul>
+        <li>Unlimited users</li>
+        <li>Unlimited tickets</li>
+        <li>Every feature</li>
+        <li>Your name, logo, color and web address</li>
+        <li>New releases</li>
+        <li>Support from QuibTech</li>
+      </ul>
+      <div class="support">
+        <h3>Support from the person who built it</h3>
+        <p>Questions go straight to QuibTech. Want a feature? Ask for it, and it gets real consideration.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contact">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Say who you are and what you use now. QuibTech will get back to you.</p>
+    </div>
+    <div class="card"><div class="card-body" id="form"></div></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Desk is made by QuibTech</span>
+  <a href="https://desk-docs.quibtech.com">Docs</a>
+</footer>
+
+<script type="module" src="site.js"></script>
+</body>
+</html>
