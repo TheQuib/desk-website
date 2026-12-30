@@ -3,6 +3,12 @@ import { FORM_ID, HELP_DESK } from './config.js';
 
 const $ = (id) => document.getElementById(id);
 
+// --- the header --------------------------------------------------------------
+
+const float = () => $('header').classList.toggle('floating', scrollY > 8);
+addEventListener('scroll', float, { passive: true });
+float();
+
 // --- your name and color, on every sample ----------------------------------------------------
 
 const COLORS = [
