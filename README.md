@@ -30,5 +30,4 @@ One-time setup:
 
 | What | How |
 | --- | --- |
-| Screenshot of the ticket page | Crop and convert them from `docs/public/screenshots` in `desk-docs` |
 | Pebble | Copy `tokens.css`, `pebble.css` and `theme.js` into `site/pebble`. Now on v0.5.0 |

@@ -102,7 +102,7 @@
               <div class="auth-main"><small>Email</small><em></em><small>Password</small><em></em><span class="new">Sign in</span></div>
             </div>
           </div>
-          <figcaption>When they sign in</figcaption>
+          <figcaption>When they sign in, by invitation only</figcaption>
         </figure>
         <figure>
           <div class="mock mail">
@@ -177,12 +177,32 @@
         <h2>For your techs</h2>
         <p>The conversation, who has it, how urgent it is and the time spent are all on one page.</p>
       </div>
-      <picture>
-        <source srcset="images/ticket-page-phone-dark.webp" width="1272" height="740" media="(max-width: 520px) and (prefers-color-scheme: dark)">
-        <source srcset="images/ticket-page-phone.webp" width="1272" height="740" media="(max-width: 520px)">
-        <source srcset="images/ticket-page-dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="images/ticket-page.webp" width="2048" height="1600" loading="lazy" alt="A ticket about a VPN that disconnects, with an internal note, a reply and the ticket's details">
-      </picture>
+      <div class="feature flip">
+        <div>
+          <h3>Works on mobile</h3>
+          <p>Techs aren't always at a desk. They can read, answer and update tickets from their phone.</p>
+          <p>Add Desk to the home screen and it opens like any other app, with notifications.</p>
+        </div>
+        <div class="phones">
+          <div class="mock mobile">
+            <div class="mtop"><b data-initial></b><strong>Tickets</strong></div>
+            <div class="mrow"><b>Printer won't print</b><time>2m</time><span>Maria</span><span class="s-progress">In progress</span></div>
+            <div class="mrow"><b>New volunteer needs a login</b><time>18m</time><span>Devon</span><span>Open</span></div>
+            <div class="mrow"><b>Projector in the big room</b><time>1h</time><span>Priya</span><span>Open</span></div>
+            <div class="mrow"><b>Laptop for the front desk</b><time>3h</time><span>Elena</span><span>On hold</span></div>
+            <div class="mrow"><b>Reset a password</b><time>1d</time><span>Alex</span><span class="s-resolved">Resolved</span></div>
+          </div>
+          <div class="mock mobile">
+            <div class="mtop"><i aria-hidden="true"></i><strong>Printer won't print</strong></div>
+            <div class="chat">
+              <div class="msg"><small>Maria</small><p>It says offline again.</p></div>
+              <div class="msg me"><small>Jordan</small><p>On my way, I have a new cable with me.</p></div>
+              <div class="msg"><small>Maria</small><p>You're the best!</p></div>
+            </div>
+            <div class="mreply"><span>Reply</span></div>
+          </div>
+        </div>
+      </div>
 
       <div class="feature">
         <div>
@@ -248,24 +268,15 @@
             <div class="r"><b>40m</b><span>Jordan</span><span>Moved the printer</span></div>
           </div>
         </div>
-        <div>
-          <h3>Sign-in</h3>
-          <p>Accounts are by invitation, so only people you add get in. They can use a password, or a passkey like their fingerprint or face.</p>
-          <div class="mock keys"><small>Email</small><em>maria@example.org</em><small>Password</small><em>••••••••••</em><span class="new">Sign in</span><span class="btn">Sign in with a passkey</span></div>
-        </div>
+      </div>
+
+      <div class="feature">
         <div>
           <h3>AI assistants</h3>
           <p>Connect Claude or ChatGPT to look up tickets, leave internal notes and draft replies. Nothing is sent until a person sends it. It's off unless you want it.</p>
-          <div class="mock draft"><div><b>Claude wrote a draft reply.</b><p>Hi Maria, the printer has a new cable and it's back online. Let me know if it drops again!</p></div><div class="foot"><span>Discard</span><span class="btn">Use draft</span></div></div>
         </div>
+        <div class="mock draft"><div><b>Claude wrote a draft reply.</b><p>Hi Maria, the printer has a new cable and it's back online. Let me know if it drops again!</p></div><div class="foot"><span>Discard</span><span class="btn">Use draft</span></div></div>
       </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <div class="intro last">
-      <h2>Help from the person who built it</h2>
-      <p>Got a question? QuibTech answers it. If Desk is missing something you need, just ask. Every request gets a real look, and anything that gets built goes to everyone.</p>
     </div>
   </section>
 
@@ -276,6 +287,7 @@
       <p class="lead">No more, no less, whether you have 5 users or 500.</p>
       <p>You get everything on this page and every update, with as many tickets as you need.</p>
       <p class="setup"><strong>Setup is $300, one time.</strong> QuibTech gets Desk running with your branding, your web address and your email.</p>
+      <p class="setup"><strong>Help is included.</strong> It comes from the person who built Desk. If something you need is missing, just ask. Every request gets a real look, and anything that gets built goes to everyone.</p>
     </div>
   </section>
 
