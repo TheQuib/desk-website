@@ -9,6 +9,49 @@ const float = () => $('header').classList.toggle('floating', scrollY > 8);
 addEventListener('scroll', float, { passive: true });
 float();
 
+// --- links down the page -----------------------------------------------------
+
+// The browser's own smooth scroll takes about as long for any distance, so a
+// far jump flies by. This one takes longer the farther it goes.
+let gliding = 0;
+const stopGlide = () => { cancelAnimationFrame(gliding); gliding = 0; };
+for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+  addEventListener(type, stopGlide, { passive: true });
+}
+
+function glide(hash) {
+  stopGlide();
+  const root = document.documentElement;
+  const target = $(hash.slice(1));
+  const gap = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+  // Asked again on every frame, because the page can grow on the way.
+  const goal = () => {
+    const top = target ? target.getBoundingClientRect().top + scrollY - gap : 0;
+    return Math.max(0, Math.min(top, root.scrollHeight - root.clientHeight));
+  };
+  const from = scrollY;
+  const time = Math.min(1600, 500 + Math.abs(goal() - from) / 4);
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, Math.max(0, now - start) / time);
+    const eased = (1 - Math.cos(Math.PI * t)) / 2;
+    scrollTo({ top: from + (goal() - from) * eased, behavior: 'instant' });
+    if (t < 1) { gliding = requestAnimationFrame(step); return; }
+    gliding = 0;
+    // The address and the keyboard's place on the page follow, as with any link.
+    location.hash = hash;
+  };
+  gliding = requestAnimationFrame(step);
+}
+
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  e.preventDefault();
+  glide(link.hash);
+});
+
 // --- your name and color, on every sample ----------------------------------------------------
 
 const COLORS = [
