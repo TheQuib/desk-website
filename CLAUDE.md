@@ -1,6 +1,6 @@
 # desk-website
 
-The public website for Desk. Plain HTML, CSS and JavaScript in `site/`, with no build step.
+The public website for Desk. Plain HTML, CSS and JavaScript in `site/`, with no build step. `npm run pebble` copies the shared styles into `site/pebble`.
 
 ## Voice
 
@@ -30,4 +30,4 @@ Don't name the services Desk runs on.
 
 ## Look
 
-Pebble, copied into `site/pebble`. Its rules are in `DESIGN.md` in `TheQuib/pebble`. Take colors, text sizes and corners from its tokens.
+Pebble, installed as a package. `site/pebble` is copied from it and isn't in git, so don't edit it. The rules are in `node_modules/pebble/DESIGN.md`. Take colors, text sizes and corners from its tokens.

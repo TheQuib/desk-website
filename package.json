@@ -3,7 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "pebble": "node copy-pebble.js",
+    "predev": "npm run pebble",
     "dev": "npx --yes serve site",
     "check": "node check.js"
+  },
+  "dependencies": {
+    "pebble": "github:TheQuib/pebble#v0.6.1"
   }
 }

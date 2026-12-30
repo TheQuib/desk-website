@@ -1,0 +1,7 @@
+# Opens a pull request when Pebble has a new version. It never merges one.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: daily
