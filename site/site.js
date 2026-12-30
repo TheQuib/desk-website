@@ -76,6 +76,7 @@ const form = document.createElement('div');
 form.dataset.deskForm = FORM_ID;
 form.dataset.heading = 'none';
 form.dataset.theme = 'auto';
+form.dataset.accent = COLORS[0][1];
 const script = document.createElement('script');
 script.src = `${HELP_DESK}/embed.js`;
 script.async = true;
