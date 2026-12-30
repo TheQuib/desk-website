@@ -204,78 +204,78 @@
         </div>
       </div>
 
-      <div class="feature">
-        <div>
-          <h3>Internal notes</h3>
+      <div class="picker" id="picker">
+        <details name="techs" open>
+          <summary><h3>Internal notes</h3></summary>
           <p>Leave a note for the next tech right in the ticket. Your team sees it. The person who asked never does.</p>
-        </div>
-        <div class="mock chat">
-          <div class="msg"><small>Maria</small><p>It says offline again.</p></div>
-          <div class="msg me private"><small>Jordan <span class="status warn">Internal note</span></small><p>Third time this month. The cable by the door keeps getting kicked. Can we move the printer?</p></div>
-          <div class="msg me"><small>Jordan</small><p>On my way over now.</p></div>
-        </div>
-      </div>
-
-      <div class="feature flip">
-        <div>
-          <h3>SLAs</h3>
+          <div class="sample">
+            <div class="mock chat">
+              <div class="msg"><small>Maria</small><p>It says offline again.</p></div>
+              <div class="msg me private"><small>Jordan <span class="status warn">Internal note</span></small><p>Third time this month. The cable by the door keeps getting kicked. Can we move the printer?</p></div>
+              <div class="msg me"><small>Jordan</small><p>On my way over now.</p></div>
+            </div>
+          </div>
+        </details>
+        <details name="techs">
+          <summary><h3>Response time targets (SLAs)</h3></summary>
           <p>Decide how fast each priority should get an answer and a fix. Desk counts down during your working hours and skips your holidays.</p>
           <p>If a ticket is getting close, whoever has it gets an email before it's late.</p>
-        </div>
-        <div class="mock tidy">
-          <div class="r h"><span>Priority</span><span>First response</span><span>Resolution</span></div>
-          <div class="r"><b class="status error">Urgent</b><span>1 hour</span><span>4 hours</span></div>
-          <div class="r"><b class="status warn">High</b><span>4 hours</span><span>1 business day</span></div>
-          <div class="r"><b class="status">Normal</b><span>1 business day</span><span>3 business days</span></div>
-          <div class="r"><b class="status">Low</b><span>2 business days</span><span>5 business days</span></div>
-        </div>
-      </div>
-
-      <div class="feature">
-        <div>
-          <h3>Website forms</h3>
+          <div class="sample">
+            <div class="mock tidy">
+              <div class="r h"><span>Priority</span><span>First response</span><span>Resolution</span></div>
+              <div class="r"><b class="status error">Urgent</b><span>1 hour</span><span>4 hours</span></div>
+              <div class="r"><b class="status warn">High</b><span>4 hours</span><span>1 business day</span></div>
+              <div class="r"><b class="status">Normal</b><span>1 business day</span><span>3 business days</span></div>
+              <div class="r"><b class="status">Low</b><span>2 business days</span><span>5 business days</span></div>
+            </div>
+          </div>
+        </details>
+        <details name="techs">
+          <summary><h3>Notifications</h3></summary>
+          <p>By email, on phones and on computers. You choose who hears about what.</p>
+          <div class="sample">
+            <div class="mock tidy grid">
+              <div class="r h"><span>When</span><span>Requester</span><span>Assignee</span><span>Staff</span></div>
+              <div class="r"><b>A ticket is raised</b><span>Always</span><span>–</span><i class="yes" role="img" aria-label="Yes"></i></div>
+              <div class="r"><b>Staff reply</b><i class="yes" role="img" aria-label="Yes"></i><span>–</span><span>–</span></div>
+              <div class="r"><b>The requester replies</b><span>–</span><i class="yes" role="img" aria-label="Yes"></i><i role="img" aria-label="No"></i></div>
+              <div class="r"><b>SLA target at risk</b><span>Never</span><i class="yes" role="img" aria-label="Yes"></i><i role="img" aria-label="No"></i></div>
+            </div>
+          </div>
+        </details>
+        <details name="techs">
+          <summary><h3>Time logging</h3></summary>
+          <p>Add your time when you reply, or log it on its own. Only your team sees it.</p>
+          <div class="sample">
+            <div class="mock tidy time">
+              <div class="r h"><span>Time</span><strong>1h 25m</strong></div>
+              <div class="r"><b>30m</b><span>Jordan</span><span>With a reply</span></div>
+              <div class="r"><b>15m</b><span>Sam</span><span>Ordered a longer cable</span></div>
+              <div class="r"><b>40m</b><span>Jordan</span><span>Moved the printer</span></div>
+            </div>
+          </div>
+        </details>
+        <details name="techs">
+          <summary><h3>Website forms</h3></summary>
           <p>Put a contact form on your website, and every message opens a ticket. Pick the questions, the category and who hears about it.</p>
           <p>The form at the bottom of this page is one of them.</p>
-        </div>
-        <div class="formflow">
-          <div class="mock small">
-            <small>Name</small><em>Chris</em><small>Message</small><em class="tall">Can our group use the big room on the 14th?</em><span class="new">Send message</span>
+          <div class="sample">
+            <div class="formflow">
+              <div class="mock small">
+                <small>Name</small><em>Chris</em><small>Message</small><em class="tall">Can our group use the big room on the 14th?</em><span class="new">Send message</span>
+              </div>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+              <div class="mock small ticket"><small>New submission #1043</small><b>Can our group use the big room on the 14th?</b><span>Chris</span><span class="status info">Suggested: Northside Youth</span></div>
+            </div>
           </div>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-          <div class="mock small ticket"><small>New submission #1043</small><b>Can our group use the big room on the 14th?</b><span>Chris</span><span class="status info">Suggested: Northside Youth</span></div>
-        </div>
-      </div>
-
-      <div class="pair">
-        <div>
-          <h3>Notifications</h3>
-          <p>By email, on phones and on computers. You choose who hears about what.</p>
-          <div class="mock tidy grid">
-            <div class="r h"><span>When</span><span>Requester</span><span>Assignee</span><span>Staff</span></div>
-            <div class="r"><b>A ticket is raised</b><span>Always</span><span>–</span><i class="yes" role="img" aria-label="Yes"></i></div>
-            <div class="r"><b>Staff reply</b><i class="yes" role="img" aria-label="Yes"></i><span>–</span><span>–</span></div>
-            <div class="r"><b>The requester replies</b><span>–</span><i class="yes" role="img" aria-label="Yes"></i><i role="img" aria-label="No"></i></div>
-            <div class="r"><b>SLA target at risk</b><span>Never</span><i class="yes" role="img" aria-label="Yes"></i><i role="img" aria-label="No"></i></div>
-          </div>
-        </div>
-        <div>
-          <h3>Time logging</h3>
-          <p>Add your time when you reply, or log it on its own. Only your team sees it.</p>
-          <div class="mock tidy time">
-            <div class="r h"><span>Time</span><strong>1h 25m</strong></div>
-            <div class="r"><b>30m</b><span>Jordan</span><span>With a reply</span></div>
-            <div class="r"><b>15m</b><span>Sam</span><span>Ordered a longer cable</span></div>
-            <div class="r"><b>40m</b><span>Jordan</span><span>Moved the printer</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature">
-        <div>
-          <h3>AI assistants</h3>
+        </details>
+        <details name="techs">
+          <summary><h3>AI assistants</h3></summary>
           <p>Connect Claude or ChatGPT to look up tickets, leave internal notes and draft replies. Nothing is sent until a person sends it. It's off unless you want it.</p>
-        </div>
-        <div class="mock draft"><div><b>Claude wrote a draft reply.</b><p>Hi Maria, the printer has a new cable and it's back online. Let me know if it drops again!</p></div><div class="foot"><span>Discard</span><span class="btn">Use draft</span></div></div>
+          <div class="sample">
+            <div class="mock draft"><div><b>Claude wrote a draft reply.</b><p>Hi Maria, the printer has a new cable and it's back online. Let me know if it drops again!</p></div><div class="foot"><span>Discard</span><span class="btn">Use draft</span></div></div>
+          </div>
+        </details>
       </div>
     </div>
   </section>

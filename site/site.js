@@ -75,6 +75,78 @@ $('org').addEventListener('input', rename);
 $('try').addEventListener('submit', (e) => e.preventDefault());
 rename();
 
+// --- features to pick from ----------------------------------------------------
+
+// Beside the list there is room for one sample, so exactly one stays open. On a
+// phone they are cards to swipe, so all are open and their names aren't buttons.
+const features = [...$('picker').children];
+const phone = matchMedia('(max-width: 860px)');
+
+function arrange() {
+  const open = features.find((d) => d.open) ?? features[0];
+  for (const d of features) {
+    const name = d.querySelector('summary');
+    if (phone.matches) {
+      d.removeAttribute('name');
+      d.open = true;
+      name.tabIndex = -1;
+      name.setAttribute('role', 'presentation');
+    } else {
+      d.open = d === open;
+      d.name = 'techs';
+      name.removeAttribute('tabindex');
+      name.removeAttribute('role');
+    }
+  }
+}
+arrange();
+phone.addEventListener('change', arrange);
+$('picker').addEventListener('click', (e) => {
+  const d = e.target.closest('summary')?.parentElement;
+  if (!d) return;
+  if (d.open) e.preventDefault();
+  if (!phone.matches) $('picker').classList.remove('playing');
+});
+
+// A dot for each card.
+const dots = features.map((d, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', d.querySelector('h3').textContent);
+  b.addEventListener('click', () => $('picker').scrollTo({
+    left: d.offsetLeft - features[0].offsetLeft,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+  }));
+  return b;
+});
+const row = document.createElement('div');
+row.className = 'dots';
+row.append(...dots);
+$('picker').after(row);
+
+function mark() {
+  const { scrollLeft, scrollWidth, clientWidth } = $('picker');
+  const step = features[1].offsetLeft - features[0].offsetLeft;
+  // The last card stops at the right edge, before it reaches the left one.
+  const end = scrollLeft > 0 && scrollLeft >= scrollWidth - clientWidth - 2;
+  const at = end ? dots.length - 1 : step > 0 ? Math.round(scrollLeft / step) : 0;
+  dots.forEach((b, i) => (i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+}
+$('picker').addEventListener('scroll', mark, { passive: true });
+mark();
+
+// The line's animation in site.css is the timer. A click stops it for good.
+$('picker').classList.add('playing', 'away');
+$('picker').addEventListener('animationend', (e) => {
+  if (e.animationName !== 'picker-fill') return;
+  const next = features[(features.indexOf(e.target) + 1) % features.length];
+  e.target.open = false;
+  next.open = true;
+});
+new IntersectionObserver(([seen]) => {
+  $('picker').classList.toggle('away', !seen.isIntersecting);
+}, { threshold: 0.6 }).observe($('picker'));
+
 // --- the contact form --------------------------------------------------------
 
 // The form is one of Desk's own, so a message opens a ticket.
