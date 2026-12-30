@@ -95,7 +95,7 @@ section.wrap, .band > .wrap { padding-block: clamp(52px, 8vw, 100px); }
 }
 .side span { display: grid; place-items: center; width: 44px; height: 40px; border-radius: var(--radius); color: var(--muted); }
 .side .on { background: var(--brand-tint); color: var(--brand-ink); }
-.side svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.side svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .main { background: var(--bg); padding: 18px 18px 26px; }
 .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .head strong { display: block; font-size: var(--type-title); font-weight: 600; line-height: 1.2; }
@@ -221,7 +221,7 @@ figcaption { font-weight: 600; font-size: var(--type-body); }
 .news p { margin-top: 4px; }
 
 .formflow { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 14px; align-items: center; }
-.formflow svg { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.formflow svg { width: 28px; height: 28px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .small { padding: 16px; }
 .small .tall { min-height: 76px; }
 .ticket { display: grid; gap: 6px; }
@@ -271,5 +271,5 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding-block
   .row b { grid-column: 1 / -1; }
   .tidy .r { padding-inline: 12px; gap: 8px; }
   .formflow { grid-template-columns: minmax(0, 1fr); }
-  .formflow svg { width: 28px; margin-inline: auto; transform: rotate(90deg); }
+  .formflow svg { margin-inline: auto; transform: rotate(90deg); }
 }
