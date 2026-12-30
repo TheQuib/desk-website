@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Desk by QuibTech</title>
-<meta name="claude:search" content="Marketing website for Desk, a white-labeled help desk and ticketing system from QuibTech. Visitors can type their organization's name and pick a color to see the help desk change, then read features, pricing and a contact form.">
-<meta name="description" content="Dead simple ticketing with your logo, your color and your web address. $75 a month, everything included.">
+<meta name="claude:search" content="Marketing website for Desk, a white-labeled help desk and ticketing system from QuibTech. Visitors compare an inbox with a ticket list, type their organization's name and pick a color to see it on a sign-in page, email and phone, then see each feature, the price and a contact form.">
+<meta name="description" content="Dead simple ticketing with your logo, your color and your web address. For nonprofits and smaller organizations.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="pebble/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,29 +26,19 @@
   <div class="wrap opening">
     <div class="pitch">
       <h1>Dead simple ticketing with your name on it</h1>
-      <p class="lead">Desk is a help desk with your logo, your color and your web address. People see your organization, not some random company.</p>
-      <p class="go"><a class="btn on-hero" href="#contact">Get in touch</a> <a href="#pricing">$75 a month, everything included</a></p>
+      <p class="lead">Desk is a help desk for nonprofits and smaller organizations. People send in what they need, your team takes care of it, and everyone can see where it stands.</p>
+      <p class="go"><a class="btn on-hero" href="#contact">Get in touch</a> <a href="#why">See how it works</a></p>
     </div>
-
-    <form class="try" id="try">
-      <label for="org">Try it with your name</label>
-      <input type="text" id="org" maxlength="32" autocomplete="organization" placeholder="Your organization">
-      <fieldset>
-        <legend>And your color</legend>
-        <div class="swatches" id="swatches"></div>
-      </fieldset>
-    </form>
-
     <div class="desk" role="img" aria-label="A sample help desk showing a list of tickets, with your name and color">
-      <div class="bar"><i></i><i></i><i></i><span id="address">help.yourorganization.org</span></div>
+      <div class="bar"><i></i><i></i><i></i><span data-address>help.yourorganization.org</span></div>
       <div class="app">
         <div class="side">
-          <b id="initial">Y</b>
+          <b data-initial>Y</b>
           <span class="on"><svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a1.8 1.8 0 0 0 0 3.5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a1.8 1.8 0 0 0 0-3.5zM14 7.5v2M14 11.5v1.5M14 15v2"/></svg></span>
           <span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
         </div>
         <div class="main">
-          <div class="head"><div><strong>Tickets</strong><small id="orgname">Your organization</small></div><span class="new">New ticket</span></div>
+          <div class="head"><div><strong>Tickets</strong><small data-org>Your organization</small></div><span class="new">New ticket</span></div>
           <div class="list" id="list"></div>
         </div>
       </div>
@@ -57,71 +47,225 @@
 </div>
 
 <main>
-  <section class="wrap statement">
-    <h2>Still running on email and Google Forms?</h2>
-    <p>Desk is for nonprofits and smaller organizations that need something set up without spending a lot. Every request goes in one list, with a status and who's working on it.</p>
-  </section>
-
-  <section class="band" id="features">
-    <div class="wrap split">
-      <div>
-        <h2>Easy for the people asking</h2>
-        <p>They write what's wrong and select Create ticket. Their tickets are in a simple list, and comments work like a chat.</p>
-        <p>They can also just send an email. It opens a ticket, and replies land in the same place.</p>
-      </div>
-      <picture>
-        <source srcset="images/new-ticket-dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="images/new-ticket.webp" width="2048" height="1180" loading="lazy" alt="The New ticket page, with a title, category, priority and description">
-      </picture>
+  <section class="wrap" id="why">
+    <div class="intro">
+      <h2>Email and Google Forms only get you so far</h2>
+      <p>Requests get buried, two people answer the same one, and nobody's sure what's done. Desk puts them in one list. You can see what's open, who has it and what's next.</p>
+    </div>
+    <div class="versus">
+      <figure>
+        <figcaption>In your inbox</figcaption>
+        <div class="mock inbox">
+          <div><b>Maria</b><time>9:02</time><span>printer</span></div>
+          <div><b>Google Forms</b><time>9:15</time><span>New response: IT Request Form (48)</span></div>
+          <div><b>Maria</b><time>10:40</time><span>Re: printer</span></div>
+          <div><b>Devon</b><time>11:05</time><span>Fwd: Re: printer (did anyone get this?)</span></div>
+          <div><b>Priya</b><time>1:30</time><span>quick question</span></div>
+          <div><b>Maria</b><time>2:12</time><span>Re: Re: printer</span></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>In Desk</figcaption>
+        <div class="mock tidy">
+          <div class="r h"><span>Ticket</span><span>Assignee</span><span>Status</span></div>
+          <div class="r"><b>Printer won't print</b><span>Jordan</span><span class="status info">In progress</span></div>
+          <div class="r"><b>New volunteer needs a login</b><span>Sam</span><span>Open</span></div>
+          <div class="r"><b>Projector in the big room</b><span>Sam</span><span class="status ok">Resolved</span></div>
+        </div>
+      </figure>
     </div>
   </section>
 
-  <section class="wrap techs">
-    <h2>What techs need to answer them</h2>
-    <picture>
-      <source srcset="images/ticket-page-phone-dark.webp" width="1272" height="740" media="(max-width: 520px) and (prefers-color-scheme: dark)">
-      <source srcset="images/ticket-page-phone.webp" width="1272" height="740" media="(max-width: 520px)">
-      <source srcset="images/ticket-page-dark.webp" media="(prefers-color-scheme: dark)">
-      <img src="images/ticket-page.webp" width="2048" height="1600" loading="lazy" alt="A ticket about a VPN that disconnects, with an internal note, a reply and the ticket's details">
-    </picture>
-    <dl>
-      <div><dt>Internal notes</dt><dd>Talk a ticket over with your team. The person who asked never sees it.</dd></div>
-      <div><dt>SLAs</dt><dd>Set targets, and your team gets an email before one is missed.</dd></div>
-      <div><dt>Time</dt><dd>Log it with a reply, or on its own.</dd></div>
-      <div><dt>Website forms</dt><dd>Put a contact form on your site. Each message opens a ticket.</dd></div>
-      <div><dt>Notifications</dt><dd>By email, and on phones and computers.</dd></div>
-      <div><dt>Sign-in</dt><dd>Passwords or passkeys. You choose who can use passkeys.</dd></div>
-      <div><dt>AI assistants</dt><dd>Connect Claude or ChatGPT to search tickets and draft replies.</dd></div>
-      <div><dt>Light and dark</dt><dd>Your color is adjusted so it's readable in both.</dd></div>
-    </dl>
+  <section class="yours">
+    <div class="wrap">
+      <div class="intro">
+        <h2>People see your organization, not some random company</h2>
+        <p>Your people shouldn't have to wonder whose website they landed on. Desk uses your name, your logo, your color and your web address everywhere they look. Try it with yours.</p>
+      </div>
+      <form class="try" id="try">
+        <div>
+          <label for="org">Your name</label>
+          <input type="text" id="org" maxlength="32" autocomplete="organization" placeholder="Your organization">
+        </div>
+        <fieldset>
+          <legend>Your color</legend>
+          <div class="swatches" id="swatches"></div>
+        </fieldset>
+      </form>
+      <div class="places">
+        <figure class="signin">
+          <div class="mock">
+            <div class="bar"><i></i><i></i><i></i><span data-address></span></div>
+            <div class="auth">
+              <div class="auth-side"><b data-initial></b><strong data-org></strong></div>
+              <div class="auth-main"><small>Email</small><em></em><small>Password</small><em></em><span class="new">Sign in</span></div>
+            </div>
+          </div>
+          <figcaption>When they sign in</figcaption>
+        </figure>
+        <figure>
+          <div class="mock mail">
+            <div class="from"><b data-initial></b><div><strong data-org></strong><small>[#1042] Re: Printer won't print</small></div></div>
+            <b>Jordan replied to ticket #1042</b>
+            <blockquote>It's back up. It needed a new network cable.</blockquote>
+            <small><span data-org></span>. You can reply directly to this email to add to the ticket.</small>
+          </div>
+          <figcaption>When they get an email</figcaption>
+        </figure>
+        <figure>
+          <div class="phone">
+            <time>9:41</time>
+            <div class="note"><b data-initial></b><div><small data-org></small><strong>Jordan replied on #1042</strong><span>Printer won't print</span></div></div>
+          </div>
+          <figcaption>When their phone buzzes</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="features">
+    <div class="intro">
+      <h2>For the people who need help</h2>
+      <p>If they can send a text, they can use Desk.</p>
+    </div>
+    <div class="feature">
+      <div>
+        <h3>Sending a ticket</h3>
+        <p>They say what's wrong, pick a category and send it. Screenshots and files can go with it.</p>
+        <p>They can also just send an email. That opens a ticket too.</p>
+      </div>
+      <div class="mock compose">
+        <div><small>Title</small><b>Printer won't print</b></div>
+        <div class="two"><span><small>Category</small> Hardware</span><span><small>Priority</small> Normal</span></div>
+        <div class="desc"><small>Description</small>The one by the front desk. It was fine yesterday, now it says offline.</div>
+        <div class="foot"><span>Attach files</span><span class="new">Create ticket</span></div>
+      </div>
+    </div>
+    <div class="feature flip">
+      <div>
+        <h3>Following up</h3>
+        <p>Their tickets are in one simple list. Open one and it reads like a chat, so there's nothing to learn.</p>
+        <p>Replies go to their email as well, and they can answer from there.</p>
+      </div>
+      <div class="mock chat">
+        <div class="msg me"><small>Maria</small><p>The one by the front desk. It was fine yesterday, now it says offline.</p></div>
+        <div class="msg"><small>Jordan</small><p>Thanks Maria! I'll be over around 2 to look at it.</p></div>
+        <div class="msg me"><small>Maria</small><p>Perfect, thank you</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="intro">
+        <h2>For your techs</h2>
+        <p>The conversation, who has it, how urgent it is and the time spent are all on one page.</p>
+      </div>
+      <picture>
+        <source srcset="images/ticket-page-phone-dark.webp" width="1272" height="740" media="(max-width: 520px) and (prefers-color-scheme: dark)">
+        <source srcset="images/ticket-page-phone.webp" width="1272" height="740" media="(max-width: 520px)">
+        <source srcset="images/ticket-page-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="images/ticket-page.webp" width="2048" height="1600" loading="lazy" alt="A ticket about a VPN that disconnects, with an internal note, a reply and the ticket's details">
+      </picture>
+
+      <div class="feature">
+        <div>
+          <h3>Internal notes</h3>
+          <p>Leave a note for the next tech right in the ticket. Your team sees it. The person who asked never does.</p>
+        </div>
+        <div class="mock chat">
+          <div class="msg"><small>Maria</small><p>It says offline again.</p></div>
+          <div class="msg me private"><small>Jordan <span class="status warn">Internal note</span></small><p>Third time this month. The cable by the door keeps getting kicked. Can we move the printer?</p></div>
+          <div class="msg me"><small>Jordan</small><p>On my way over now.</p></div>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div>
+          <h3>SLAs</h3>
+          <p>Decide how fast each priority should get an answer and a fix. Desk counts down during your working hours and skips your holidays.</p>
+          <p>If a ticket is getting close, whoever has it gets an email before it's late.</p>
+        </div>
+        <div class="mock tidy">
+          <div class="r h"><span>Priority</span><span>First response</span><span>Resolution</span></div>
+          <div class="r"><b class="status error">Urgent</b><span>1 hour</span><span>4 hours</span></div>
+          <div class="r"><b class="status warn">High</b><span>4 hours</span><span>1 business day</span></div>
+          <div class="r"><b class="status">Normal</b><span>1 business day</span><span>3 business days</span></div>
+          <div class="r"><b class="status">Low</b><span>2 business days</span><span>5 business days</span></div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Website forms</h3>
+          <p>Put a contact form on your website, and every message opens a ticket. Pick the questions, the category and who hears about it.</p>
+          <p>The form at the bottom of this page is one of them.</p>
+        </div>
+        <div class="formflow">
+          <div class="mock small">
+            <small>Name</small><em>Chris</em><small>Message</small><em class="tall">Can our group use the big room on the 14th?</em><span class="new">Send message</span>
+          </div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          <div class="mock small ticket"><small>New submission #1043</small><b>Can our group use the big room on the 14th?</b><span>Chris</span><span class="status info">Suggested: Northside Youth</span></div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div>
+          <h3>Notifications</h3>
+          <p>By email, on phones and on computers. You choose who hears about what.</p>
+          <div class="mock tidy grid">
+            <div class="r h"><span>When</span><span>Requester</span><span>Assignee</span><span>Staff</span></div>
+            <div class="r"><b>A ticket is raised</b><span>Always</span><span>–</span><i class="yes" role="img" aria-label="Yes"></i></div>
+            <div class="r"><b>Staff reply</b><i class="yes" role="img" aria-label="Yes"></i><span>–</span><span>–</span></div>
+            <div class="r"><b>The requester replies</b><span>–</span><i class="yes" role="img" aria-label="Yes"></i><i role="img" aria-label="No"></i></div>
+            <div class="r"><b>SLA target at risk</b><span>Never</span><i class="yes" role="img" aria-label="Yes"></i><i role="img" aria-label="No"></i></div>
+          </div>
+        </div>
+        <div>
+          <h3>Time logging</h3>
+          <p>Add your time when you reply, or log it on its own. Only your team sees it.</p>
+          <div class="mock tidy time">
+            <div class="r h"><span>Time</span><strong>1h 25m</strong></div>
+            <div class="r"><b>30m</b><span>Jordan</span><span>With a reply</span></div>
+            <div class="r"><b>15m</b><span>Sam</span><span>Ordered a longer cable</span></div>
+            <div class="r"><b>40m</b><span>Jordan</span><span>Moved the printer</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>Sign-in</h3>
+          <p>Accounts are by invitation, so only people you add get in. They can use a password, or a passkey like their fingerprint or face.</p>
+          <div class="mock keys"><small>Email</small><em>maria@example.org</em><small>Password</small><em>••••••••••</em><span class="new">Sign in</span><span class="btn">Sign in with a passkey</span></div>
+        </div>
+        <div>
+          <h3>AI assistants</h3>
+          <p>Connect Claude or ChatGPT to look up tickets, leave internal notes and draft replies. Nothing is sent until a person sends it. It's off unless you want it.</p>
+          <div class="mock draft"><div><b>Claude wrote a draft reply.</b><p>Hi Maria, the printer has a new cable and it's back online. Let me know if it drops again!</p></div><div class="foot"><span>Discard</span><span class="btn">Use draft</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="intro last">
+      <h2>Help from the person who built it</h2>
+      <p>Got a question? QuibTech answers it. If Desk is missing something you need, just ask. Every request gets a real look, and anything that gets built goes to everyone.</p>
+    </div>
   </section>
 
   <section class="band" id="pricing">
     <div class="wrap price">
-      <div>
-        <h2>One price</h2>
-        <p class="amount"><strong>$75</strong> a month</p>
-        <p>Flat. It's the same with 5 users or 500.</p>
-      </div>
-      <ul>
-        <li>Unlimited users</li>
-        <li>Unlimited tickets</li>
-        <li>Every feature</li>
-        <li>Your name, logo, color and web address</li>
-        <li>New releases</li>
-        <li>Support from QuibTech</li>
-      </ul>
-      <div class="support">
-        <h3>Support from the person who built it</h3>
-        <p>Questions go straight to QuibTech. Want a feature? Ask for it, and it gets real consideration.</p>
-      </div>
+      <h2>One price</h2>
+      <p class="amount"><strong>$75</strong> a month</p>
+      <p class="lead">No more, no less, whether you have 5 users or 500.</p>
+      <p>You get everything on this page, with as many tickets as you need.</p>
     </div>
   </section>
 
   <section class="wrap contact" id="contact">
     <div>
       <h2>Get in touch</h2>
-      <p>Say who you are and what you use now. QuibTech will get back to you.</p>
+      <p>Want to get started with Desk? Say a bit about your organization and what you use now.</p>
     </div>
     <div class="card"><div class="card-body" id="form"></div></div>
   </section>

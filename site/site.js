@@ -3,7 +3,7 @@ import { FORM_ID, HELP_DESK } from './config.js';
 
 const $ = (id) => document.getElementById(id);
 
-// --- the sample help desk ----------------------------------------------------
+// --- your name and color, on every sample ----------------------------------------------------
 
 const COLORS = [
   ['Blue', '#2f4a86'],
@@ -54,12 +54,16 @@ for (const [name, value] of COLORS) {
 paint();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
 
+function fill(what, text) {
+  for (const el of document.querySelectorAll(`[data-${what}]`)) el.textContent = text;
+}
+
 function rename() {
   const name = $('org').value.trim() || 'Your organization';
   const host = name.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '') || 'yourorganization';
-  $('orgname').textContent = name;
-  $('initial').textContent = [...name][0].toUpperCase();
-  $('address').textContent = `help.${host}.org`;
+  fill('org', name);
+  fill('initial', [...name][0].toUpperCase());
+  fill('address', `help.${host}.org`);
 }
 $('org').addEventListener('input', rename);
 $('try').addEventListener('submit', (e) => e.preventDefault());

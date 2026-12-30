@@ -22,6 +22,12 @@ Never make up testimonials, client names or numbers.
 
 Don't name the services Desk runs on.
 
+## Page
+
+- Show each feature with a sample of it working, not only a sentence.
+- No price before the pricing section.
+- The samples are drawn in HTML so they take the visitor's name and color. Their words and layout match the app. Check them after a Desk release.
+
 ## Look
 
 Pebble, copied into `site/pebble`. Its rules are in `DESIGN.md` in `TheQuib/pebble`. Take colors, text sizes and corners from its tokens.
